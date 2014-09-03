@@ -1,5 +1,9 @@
 dvrk robot 
 ==================
+## TODO
+* Update joint_publisher + wiki page
+
+
 This package contains programs, which fires real robot, publishes and subscribes ROS topics.
 You can either run individual PIDs for any MTM or PSM or run the whole system in TeleOp mode.
 
