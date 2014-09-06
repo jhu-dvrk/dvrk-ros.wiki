@@ -5,5 +5,5 @@ Welcome to the dvrk-ros wiki!
 
 
 ### Contribute
-Any contribution is welcome! 
-Here is a [TODO](https://github.com/jhu-dvrk/dvrk-ros/wiki/TODO-List) page for the project. 
+Any contribution is welcome!   
+Here is a [TODO](https://github.com/jhu-dvrk/dvrk-ros/wiki/TODO-List) list for the project. 
