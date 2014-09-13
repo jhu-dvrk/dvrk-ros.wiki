@@ -8,6 +8,9 @@ See README file https://github.com/jhu-dvrk/dvrk-ros
 * [Control your robot using ROS node](xxx)
 * [Why do we need dvrk_joint_publisher](Why-dvrk_joint_publisher)
 
+### Kinematics and URDF
+* [Notes on URDF files](URDF-dVRK)
+
 ### Others   
 * [Prepare STL files for ROS Rviz using Solidworks](solidworks)
 
