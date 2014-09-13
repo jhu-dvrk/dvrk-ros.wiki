@@ -23,6 +23,12 @@ changes.
 ![MTM Left URDF File](/jhu-dvrk/dvrk-ros/wiki/imgs/mtm_left_urdf.png)
 
 
+### Different between Left and Right Arm
+* ZC TODO: Test and document this here 
+
+## PSM
+
+
 ### Page Log  
 2014-09-13   
 Zihan Chen
