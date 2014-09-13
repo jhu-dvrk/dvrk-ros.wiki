@@ -16,6 +16,11 @@ changes.
 | 6 | Wrist Yaw      | Revolute | wrist_yaw_link       | N/A                                   |
 | 7 | Wrist Roll     | Revolute | wrist_roll_link      | N/A                                   |
 
+##### MTM Right displayed in Rviz
+![MTM Right URDF File](/jhu-dvrk/dvrk-ros/wiki/imgs/mtm_right_urdf.png)
+
+##### MTM Left displayed in Rviz
+![MTM Left URDF File](/jhu-dvrk/dvrk-ros/wiki/imgs/mtm_left_urdf.png)
 
 
 ### Page Log  
