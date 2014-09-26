@@ -7,6 +7,7 @@ See README file https://github.com/jhu-dvrk/dvrk-ros
 * [Visualize da Vinci Research Kit in Rviz ](Visualize-Robot-in-Rviz)
 * [Control your robot using ROS node](xxx)
 * [Why do we need dvrk_joint_publisher](Why-dvrk_joint_publisher)
+* [ROS Topic Interface](ROS-Topic-Interface)
 
 ### Kinematics and URDF
 * [Notes on URDF files](URDF-dVRK)
