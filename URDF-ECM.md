@@ -1,5 +1,6 @@
 ### About
 ECM URDF file notes. 
+Note: All frames are same as Modified DH. 
 
 ### ECM
 
@@ -8,16 +9,19 @@ ECM URDF file notes.
 roslaunch dvrk_model ecm.launch
 ```
 
-#### Links 
-|   | Name           | Type     | Link Name            | Comments                              |
-|---|----------------|----------|----------------------|---------------------------------------|
-| 0 | Base (World)   | N/A      | top_panel            | N/A                                   |
-| 1 | Outer Yaw      | Revolute | outer_yaw_link       | N/A                                   |
-| 2 | Shoulder Pitch | Revolute | back_parallel_link   | N/A                                   |
-| 3 | Elbow Pitch    | Revolute | bottom_parallel_link | N/A                                   |
-| 4 | Platform       | Revolute | wrist_platform_link  | Not same as manual, moved up to wrist |
+#### Frames Drawing 
+![ECM DH Frames](/jhu-dvrk/dvrk-ros/wiki/imgs/ecm_frames.png)
 
-##### ECM displayed in Rviz
+#### Links 
+|   | Name      | Type      | Joint               | Link               | Comment         |
+|---|-----------|-----------|---------------------|--------------------|-----------------|
+| 0 | Base      | Fixed     | N/A                 | N/A (Dummy)        | N/A             |
+| 1 | Yaw       | Revolute  | ecm_yaw_joint       | ecm_yaw_link       | N/A             |
+| 2 | Pitch     | Revolute  | ecm_pitch_joint     | ecm_pitch_link     | 3 passive links |
+| 3 | Insertion | Prismatic | ecm_insertion_joint | ecm_insertion_link | N/A             |
+| 4 | Roll      | Revolute  | ecm_roll_join       | ecm_roll_link      | N/A             |
+
+### ECM displayed in Rviz
 ![ECM Rviz Example](/jhu-dvrk/dvrk-ros/wiki/imgs/ecm_urdf.png)
 
 ### Page Log  
