@@ -10,7 +10,8 @@ See README file https://github.com/jhu-dvrk/dvrk-ros
 * [ROS Topic Interface](ROS-Topic-Interface)
 
 ### Kinematics and URDF
-* [Notes on URDF files](URDF-dVRK)
+* [MTM URDF Files](URDF-dVRK)
+* [ECM URDF File](URDF-ECM)
 
 ### Others   
 * [Prepare STL files for ROS Rviz using Solidworks](solidworks)
