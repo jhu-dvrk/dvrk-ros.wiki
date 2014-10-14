@@ -49,11 +49,24 @@ NOTE: Open Angle is available as joint[6] (0 index)
 
 ## ECM
 
+**ECM Component**
+
+|   | Name                 | Topic                            | Publisher/Subscriber |
+|---|----------------------|----------------------------------|----------------------|
+| 1 | GetPositionCartesian | /dvrk_ecm/cartesian_pose_current | Publisher            |
+| 2 | SetRobotControlState | /dvrk_ecm/set_robot_state        | Publisher            |
+| 3 | SetPositionCartesian | /dvrk_ecm/set_position_cartesian | Subscriber           |
+| 4 | ManipClutchBtn       | /dvrk_ecm/manip_clutch           | Publisher (Event)    |
+| 5 | SUJClutchBtn         | /dvrk_ecm/suj_clutch             | Publisher (Event)    |
+
+**PID Component**  
+
 |   | Name             | Topic                            | Publisher/Subscriber |
 |---|------------------|----------------------------------|----------------------|
-| 1 | GetPositionJoint | /dvrk_psm/cartesian_pose_current | Publisher            |
-| 2 |                  |                                  |                      |
-| 3 |                  |                                  |                      |
+| 1 | GetPositionJoint | /dvrk_ecm/joint_position_current | Publisher            |
+| 2 | GetEffortJoint   | /dvrk_ecm/joint_effort_current   | Publisher            |
+| 3 | SetPositionJoint | /dvrk_ecm/set_position_joint     | Subscriber           |
+| 4 | SetTorqueJoint   | /dvrk_ecm/set_joint_effort       | Subscriber           |
 
 ## Foot Pedal 
 
