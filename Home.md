@@ -1,7 +1,7 @@
 Welcome to the dvrk-ros wiki!
 
 ### Install 
-See README file https://github.com/jhu-dvrk/dvrk-ros
+* [How to install dvrk-ros](How-to-Install)
 
 ### Documentation 
 * [Visualize da Vinci Research Kit in Rviz ](Visualize-Robot-in-Rviz)
