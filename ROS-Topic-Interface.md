@@ -47,6 +47,13 @@ NOTE: Open Angle is available as joint[6] (0 index)
 | 4 | SetTorqueJoint   | /dvrk_psm/set_joint_effort       | Subscriber           |
 
 
+## ECM
+
+|   | Name             | Topic                            | Publisher/Subscriber |
+|---|------------------|----------------------------------|----------------------|
+| 1 | GetPositionJoint | /dvrk_psm/cartesian_pose_current | Publisher            |
+| 2 |                  |                                  |                      |
+| 3 |                  |                                  |                      |
 
 ## Foot Pedal 
 
@@ -57,3 +64,6 @@ NOTE: Open Angle is available as joint[6] (0 index)
 | 3 | Cam+   | /dvrk_footpedal/camplus  | std_msgs::Bool |
 | 4 | Cam-   | /dvrk_footpedal/camminus | std_msgs::Bool |
 | 5 | Coag   | /dvrk_footpedal/coag     | std_msgs::Bool |
+
+
+
