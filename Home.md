@@ -24,6 +24,10 @@ Any contribution is welcome!
 Here is a [TODO](TODO) list for the project. 
 
 
+### TODO 
+ * See issues for a list todo things 
+ * Add more doc here 
+
 ### Contact
 Zihan Chen  
 zihan.chen dot jhu.edu
