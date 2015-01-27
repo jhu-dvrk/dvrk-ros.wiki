@@ -1,7 +1,7 @@
 dvrk-ros release note
 =============
 
-### Version 0.3
+### Version 0.3 (Beta)
 * dvrk_full_ros
    * added test_dvrk_full.launch 
    * fixed json file config file load path issue (can not find config file when using roslaunch)
