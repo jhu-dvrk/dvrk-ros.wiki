@@ -1,82 +1,67 @@
 ## About
-This page documents ROS topics used in the repository 
 
-## MTM 
+This page documents ROS topics used in the repository.  To make sure the ROS bridges have a standardized set of topics, use the status functions provided in `#include <dvrk_utilities/dvrk_add_topics_functions.h>`.  Latest sets of topics are defined in [`dvrk_add_topics_functions.cpp`](https://github.com/jhu-dvrk/dvrk-ros/blob/master/dvrk_robot/src/dvrk_add_topics_functions.cpp).
 
-**MTM Component**  
+## All arms
 
-|   | Name                 | Topic                              | Publisher/Subscriber |
-|---|----------------------|------------------------------------|----------------------|
-| 1 | GetPositionCartesian | /dvrk_mtm/cartesian_pose_current   | Publisher            |
-| 2 | GetGripperPosition   | /dvrk_mtm/gripper_position_current | Publisher            |
-| 3 | GripperPinchEvent    | /dvrk_mtm/gripper_pinch_event      | Publisher            |
-| 4 | SetRobotControlState | /dvrk_mtm/set_robot_state          | Subscriber           |
-| 5 | SetPositionCartesian | /dvrk_mtm/set_position_cartesian   | Subscriber           |
+The actual ROS namespace may vary (e.g. MTMR, PSM2, ECM, ...).
 
+| SAW command    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| GetPositionJoint     | /\<dvrk_arm\>/position_joint_current | Publisher            | cisst_msgs::vctDoubleVec |
+| GetPositionJointDesired | /\<dvrk_arm\>/position_joint_desired | Publisher         | cisst_msgs::vctDoubleVec |
+| GetPositionCartesian     | /\<dvrk_arm\>/position_cartesian_current | Publisher    | geometry_msgs::Pose |
+| GetPositionCartesianDesired | /\<dvrk_arm\>/position_cartesian_desired | Publisher | geometry_msgs::Pose |
+| SetRobotControlState | /\<dvrk_arm\>/set_robot_state | Subscriber | std_msgs::String | 
+| SetPositionJoint | /\<dvrk_arm\>/set_position_joint | Subscriber | cisst_msgs::vctDoubleVec |
+| SetPositionGoalJoint | /\<dvrk_arm\>/set_position_goal_joint | Subscriber | cisst_msgs::vctDoubleVec |
+| SetPositionCartesian | /\<dvrk_arm\>/set_position_cartesian | Subscriber | geometry_msgs::Pose |
+| SetPositionGoalCartesian | /\<dvrk_arm\>/set_position_goal_cartesian | Subscriber | geometry_msgs::Pose |
 
-**PID Component**  
+| SAW event    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| Error | /\<dvrk_arm\>/error | Publisher | std_msgs::String |
+| Warning | /\<dvrk_arm\>/warning | Publisher | std_msgs::String |
+| Status | /\<dvrk_arm\>/status | Publisher | std_msgs::String |
+| RobotState | /\<dvrk_arm\>/robot_state | Publisher | std_msgs::String |
+| GoalReached | /\<dvrk_arm\>/goal_reached | Publisher | std::msgs::Bool |
 
-|   | Name             | Topic                            | Publisher/Subscriber |
-|---|------------------|----------------------------------|----------------------|
-| 1 | GetPositionJoint | /dvrk_mtm/joint_position_current | Publisher            |
-| 2 | GetEffortJoint   | /dvrk_mtm/joint_effort_current   | Publisher            |
-| 3 | SetPositionJoint | /dvrk_mtm/set_position_joint     | Subscriber           |
-| 4 | SetTorqueJoint   | /dvrk_mtm/set_joint_effort       | Subscriber           |
+## MTM specific
 
+| SAW command    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| GetGripperPosition   | /\<dvrk_mtm\>/gripper_position_current | Publisher | std_msgs::Float32 |
 
-## PSM
+| SAW event    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| GripperPinchEvent | /\<dvrk_mtm\>/gripper_pinch_event | Publisher | std_msgs::Empty |
+| GripperClosedEvent | /\<dvrk_mtm\>/gripper_closed_event | Publisher | std_msgs::Bool |
 
-**MTM Component**  
+## PSM specific
 
-|   | Name                 | Topic                              | Publisher/Subscriber |
-|---|----------------------|------------------------------------|----------------------|
-| 1 | GetPositionCartesian | /dvrk_psm/cartesian_pose_current   | Publisher            |
-| 2 | SetOpenAngle         | /dvrk_psm/set_open_angle           | Subscriber           |
-| 3 | SetRobotControlState | /dvrk_psm/set_robot_state          | Subscriber           |
-| 4 | SetPositionCartesian | /dvrk_psm/set_position_cartesian   | Subscriber           |
+| SAW command    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| SetJawPosition   | /\<dvrk_psm\>/set_jaw_position | Subscriber | std_msgs::Float32 |
 
-NOTE: Open Angle is available as joint[6] (0 index)
+| SAW event    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| ManipClutch | /\<dvrk_psm\>/manip_clutch | Publisher | std_msgs::Bool |
+| SUJClutch | /\<dvrk_psm\>/suj_clutch | Publisher | std_msgs::Bool |
 
-**PID Component**  
+## ECM specific
 
-|   | Name             | Topic                            | Publisher/Subscriber |
-|---|------------------|----------------------------------|----------------------|
-| 1 | GetPositionJoint | /dvrk_psm/joint_position_current | Publisher            |
-| 2 | GetEffortJoint   | /dvrk_psm/joint_effort_current   | Publisher            |
-| 3 | SetPositionJoint | /dvrk_psm/set_position_joint     | Subscriber           |
-| 4 | SetTorqueJoint   | /dvrk_psm/set_joint_effort       | Subscriber           |
-
-
-## ECM
-
-**ECM Component**
-
-|   | Name                 | Topic                            | Publisher/Subscriber |
-|---|----------------------|----------------------------------|----------------------|
-| 1 | GetPositionCartesian | /dvrk_ecm/cartesian_pose_current | Publisher            |
-| 2 | SetRobotControlState | /dvrk_ecm/set_robot_state        | Publisher            |
-| 3 | SetPositionCartesian | /dvrk_ecm/set_position_cartesian | Subscriber           |
-| 4 | ManipClutchBtn       | /dvrk_ecm/manip_clutch           | Publisher (Event)    |
-| 5 | SUJClutchBtn         | /dvrk_ecm/suj_clutch             | Publisher (Event)    |
-
-**PID Component**  
-
-|   | Name             | Topic                            | Publisher/Subscriber |
-|---|------------------|----------------------------------|----------------------|
-| 1 | GetPositionJoint | /dvrk_ecm/joint_position_current | Publisher            |
-| 2 | GetEffortJoint   | /dvrk_ecm/joint_effort_current   | Publisher            |
-| 3 | SetPositionJoint | /dvrk_ecm/set_position_joint     | Subscriber           |
-| 4 | SetTorqueJoint   | /dvrk_ecm/set_joint_effort       | Subscriber           |
-
+| SAW event    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| ManipClutch | /\<dvrk_ecm\>/manip_clutch | Publisher | std_msgs::Bool |
+| SUJClutch | /\<dvrk_ecm\>/suj_clutch | Publisher | std_msgs::Bool |
 ## Foot Pedal 
 
-|   | Pedal  | Topic                    | Type           |
-|---|--------|--------------------------|----------------|
-| 1 | Clutch | /dvrk_footpedal/clutch   | std_msgs::Bool |
-| 2 | Camera | /dvrk_footpedal/camera   | std_msgs::Bool |
-| 3 | Cam+   | /dvrk_footpedal/camplus  | std_msgs::Bool |
-| 4 | Cam-   | /dvrk_footpedal/camminus | std_msgs::Bool |
-| 5 | Coag   | /dvrk_footpedal/coag     | std_msgs::Bool |
-
+| SAW event    | ROS topic                          | Type | Payload |
+|----------------------|------------------------------------|----------------------|----|
+| Clutch | /\<dvrk_footpedal\>/clutch_state   | Publisher | std_msgs::Bool |
+| Camera | /\<dvrk_footpedal\>/camera_state   | Publisher | std_msgs::Bool |
+| Cam+   | /\<dvrk_footpedal\>/cam_plus_state  | Publisher | std_msgs::Bool |
+| Cam-   | /\<dvrk_footpedal\>/cam_minus_state | Publisher | std_msgs::Bool |
+| Coag   | /\<dvrk_footpedal\>/coag_state     | Publisher | std_msgs::Bool |
 
 
