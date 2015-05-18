@@ -58,10 +58,10 @@ The actual ROS namespace may vary (e.g. MTMR, PSM2, ECM, ...).
 
 | SAW event    | ROS topic                          | Type | Payload |
 |----------------------|------------------------------------|----------------------|----|
-| Clutch | /\<dvrk_footpedal\>/clutch_state   | Publisher | std_msgs::Bool |
-| Camera | /\<dvrk_footpedal\>/camera_state   | Publisher | std_msgs::Bool |
-| Cam+   | /\<dvrk_footpedal\>/cam_plus_state  | Publisher | std_msgs::Bool |
-| Cam-   | /\<dvrk_footpedal\>/cam_minus_state | Publisher | std_msgs::Bool |
-| Coag   | /\<dvrk_footpedal\>/coag_state     | Publisher | std_msgs::Bool |
+| Clutch | /\<dvrk_footpedal\>/clutch   | Publisher | std_msgs::Bool |
+| Camera | /\<dvrk_footpedal\>/camera   | Publisher | std_msgs::Bool |
+| Cam+   | /\<dvrk_footpedal\>/camplus  | Publisher | std_msgs::Bool |
+| Cam-   | /\<dvrk_footpedal\>/camminus | Publisher | std_msgs::Bool |
+| Coag   | /\<dvrk_footpedal\>/coag         | Publisher | std_msgs::Bool |
 
 
