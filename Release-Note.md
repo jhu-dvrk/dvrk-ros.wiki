@@ -1,5 +1,7 @@
 dvrk-ros release note
 =============
+### Version 1.0.1 (minor)
+* revert footpedal topic names to old version 
 
 ### Version 0.3 (Beta)
 * dvrk_full_ros
