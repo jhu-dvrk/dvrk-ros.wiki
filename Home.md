@@ -5,7 +5,7 @@ Welcome to the dvrk-ros wiki!
 
 ### Documentation 
 * [Visualize da Vinci Research Kit in Rviz ](Visualize-Robot-in-Rviz)
-* [Control your robot using ROS node](xxx)
+* [Control your robot using ROS node](MTM-ROS-Example)
 * [Why do we need dvrk_joint_publisher](Why-dvrk_joint_publisher)
 * [ROS Topic Interface](ROS-Topic-Interface)
 
