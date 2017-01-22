@@ -10,8 +10,8 @@ The actual ROS namespace may vary (e.g. MTMR, PSM2, ECM, ...).
 |----------------------|------------------------------------|----------------------|----|
 | GetPositionJoint     | /\<dvrk_arm\>/position_joint_current | Publisher            | cisst_msgs::vctDoubleVec |
 | GetPositionJointDesired | /\<dvrk_arm\>/position_joint_desired | Publisher         | cisst_msgs::vctDoubleVec |
-| GetPositionCartesian     | /\<dvrk_arm\>/position_cartesian_current | Publisher    | geometry_msgs::Pose |
-| GetPositionCartesianDesired | /\<dvrk_arm\>/position_cartesian_desired | Publisher | geometry_msgs::Pose |
+| GetPositionCartesian     | /\<dvrk_arm\>/position_cartesian_current | Publisher    | geometry_msgs::PoseStamped (>=1.4) |
+| GetPositionCartesianDesired | /\<dvrk_arm\>/position_cartesian_desired | Publisher | geometry_msgs::PoseStamped (>=1.4) |
 | SetRobotControlState | /\<dvrk_arm\>/set_robot_state | Subscriber | std_msgs::String | 
 | SetPositionJoint | /\<dvrk_arm\>/set_position_joint | Subscriber | cisst_msgs::vctDoubleVec |
 | SetPositionGoalJoint | /\<dvrk_arm\>/set_position_goal_joint | Subscriber | cisst_msgs::vctDoubleVec |
