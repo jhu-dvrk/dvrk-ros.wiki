@@ -16,17 +16,9 @@ Welcome to the dvrk-ros wiki!
 ### Others   
 * [Prepare STL files for ROS Rviz using Solidworks](solidworks)
 
-### Release Note
-* [Release Note](Release-Note)
-
 ### Contribute
 Any contribution is welcome!   
 Here is a [TODO](TODO) list for the project. 
-
-
-### TODO 
- * See issues for a list todo things 
- * Add more doc here 
 
 ### Contact
 Zihan Chen  
